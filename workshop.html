@@ -325,9 +325,11 @@
             background: white;
             border: 2px solid #dee2e6;
             border-radius: 10px;
-            padding: 20px;
-            margin-bottom: 20px;
+            padding: 25px;
+            padding-top: 30px;
+            margin-bottom: 25px;
             cursor: move;
+            min-height: 180px;
         }
 
         .ticket-card h4 {
@@ -656,35 +658,42 @@
 
             <!-- Team Reveal Section -->
             <div id="team-reveal" class="section">
-                <h2 style="color: #667eea; margin-bottom: 30px; text-align: center;">🎉 Discover Your Team! 🎉</h2>
+                <h2 style="color: #667eea; margin-bottom: 30px; text-align: center;">🎉 Team Assignments 🎉</h2>
 
-                <div class="info-box" style="text-align: center; margin-bottom: 40px;">
-                    <p style="font-size: 1.2em; margin-bottom: 15px;">Ready to find out which team you're on?</p>
-                    <p style="font-size: 1.1em; color: #6c757d;">Click a team button below to reveal if that's YOUR team!</p>
+                <div style="max-width: 800px; margin: 0 auto;">
+                    <!-- Dragons Button -->
+                    <div style="margin-bottom: 30px;">
+                        <button onclick="toggleTeam('dragons')" style="background: linear-gradient(135deg, #d32f2f 0%, #f44336 100%); color: white; width: 100%; padding: 25px; font-size: 1.8em; border: none; border-radius: 15px; cursor: pointer; box-shadow: 0 4px 15px rgba(211, 47, 47, 0.3); transition: all 0.3s;">
+                            🐉 Team Dragons
+                        </button>
+                        <div id="dragons-names" style="display: none; background: #ffebee; padding: 20px; margin-top: 15px; border-radius: 10px; font-size: 1.3em; text-align: center;">
+                            <strong>Jason • Richard • Lee</strong>
+                        </div>
+                    </div>
+
+                    <!-- Dinosaurs Button -->
+                    <div style="margin-bottom: 30px;">
+                        <button onclick="toggleTeam('dinosaurs')" style="background: linear-gradient(135deg, #388e3c 0%, #4caf50 100%); color: white; width: 100%; padding: 25px; font-size: 1.8em; border: none; border-radius: 15px; cursor: pointer; box-shadow: 0 4px 15px rgba(56, 142, 60, 0.3); transition: all 0.3s;">
+                            🦕 Team Dinosaurs
+                        </button>
+                        <div id="dinosaurs-names" style="display: none; background: #e8f5e9; padding: 20px; margin-top: 15px; border-radius: 10px; font-size: 1.3em; text-align: center;">
+                            <strong>Leigh • Jack • Wesley</strong>
+                        </div>
+                    </div>
+
+                    <!-- Dolphins Button -->
+                    <div style="margin-bottom: 30px;">
+                        <button onclick="toggleTeam('dolphins')" style="background: linear-gradient(135deg, #1976d2 0%, #2196f3 100%); color: white; width: 100%; padding: 25px; font-size: 1.8em; border: none; border-radius: 15px; cursor: pointer; box-shadow: 0 4px 15px rgba(25, 118, 210, 0.3); transition: all 0.3s;">
+                            🐬 Team Dolphins
+                        </button>
+                        <div id="dolphins-names" style="display: none; background: #e3f2fd; padding: 20px; margin-top: 15px; border-radius: 10px; font-size: 1.3em; text-align: center;">
+                            <strong>Alex • Danica • Doug</strong>
+                        </div>
+                    </div>
                 </div>
 
-                <div id="teamRevealButtons" style="max-width: 600px; margin: 0 auto;">
-                    <button class="team-reveal-btn dragons-btn" onclick="revealTeam('dragons')" style="background: linear-gradient(135deg, #d32f2f 0%, #f44336 100%); color: white; width: 100%; padding: 30px; font-size: 1.5em; border: none; border-radius: 15px; margin-bottom: 20px; cursor: pointer; box-shadow: 0 4px 15px rgba(211, 47, 47, 0.3); transition: transform 0.2s, box-shadow 0.2s;">
-                        🐉 Team Dragons - Click to Reveal
-                    </button>
-
-                    <button class="team-reveal-btn dinosaurs-btn" onclick="revealTeam('dinosaurs')" style="background: linear-gradient(135deg, #388e3c 0%, #4caf50 100%); color: white; width: 100%; padding: 30px; font-size: 1.5em; border: none; border-radius: 15px; margin-bottom: 20px; cursor: pointer; box-shadow: 0 4px 15px rgba(56, 142, 60, 0.3); transition: transform 0.2s, box-shadow 0.2s;">
-                        🦕 Team Dinosaurs - Click to Reveal
-                    </button>
-
-                    <button class="team-reveal-btn dolphins-btn" onclick="revealTeam('dolphins')" style="background: linear-gradient(135deg, #1976d2 0%, #2196f3 100%); color: white; width: 100%; padding: 30px; font-size: 1.5em; border: none; border-radius: 15px; margin-bottom: 20px; cursor: pointer; box-shadow: 0 4px 15px rgba(25, 118, 210, 0.3); transition: transform 0.2s, box-shadow 0.2s;">
-                        🐬 Team Dolphins - Click to Reveal
-                    </button>
-                </div>
-
-                <div id="teamRevealResult" style="display: none; text-align: center; margin-top: 50px; padding: 40px; border-radius: 20px; animation: fadeIn 0.5s;">
-                    <!-- Result will be shown here -->
-                </div>
-
-                <div style="text-align: center; margin-top: 40px;">
-                    <button class="btn btn-primary" onclick="showSection('slides')" style="opacity: 0.3; pointer-events: none;" id="continueAfterReveal">
-                        Continue to Workshop →
-                    </button>
+                <div style="text-align: center; margin-top: 50px;">
+                    <button class="btn btn-primary" onclick="showSection('slides')">Continue to Workshop →</button>
                 </div>
             </div>
 
@@ -1006,7 +1015,7 @@
 
                     <div class="success-box" style="margin-bottom: 30px;">
                         <h3>✅ Progress Tracker</h3>
-                        <p id="progressTracker">Classified: <strong>0 of 18</strong> tickets</p>
+                        <p id="progressTracker">Classified: <strong>0 of 20</strong> tickets</p>
                     </div>
 
                     <div id="ticketsList">
@@ -1015,7 +1024,7 @@
 
                     <div class="success-box" style="margin-top: 30px; text-align: center;">
                         <button id="submitButton" class="btn btn-primary" onclick="submitTeamAnswers()" disabled style="opacity: 0.5; font-size: 1.1em; padding: 15px 30px;">
-                            📧 Submit Answers (Complete all 18 first)
+                            📧 Submit Answers (Complete all 20 first)
                         </button>
                     </div>
                 </div>
@@ -1330,129 +1339,183 @@
         const tickets = [
             {
                 id: 1,
-                title: "Complete API Outage",
-                description: "The calculation API is returning 500 errors for all retailers across all regions. No quotes can be generated. All users affected. No workaround available.",
-                correctAnswer: "P1",
-                reasoning: "Complete loss of service affecting all users with no workaround"
-            },
-            {
-                id: 2,
-                title: "Vehicle Reservation System Down",
-                description: "Vehicle reservation functionality has completely failed. All retailers unable to reserve vehicles for customers. 100% of reservation attempts failing across the platform.",
-                correctAnswer: "P1",
-                reasoning: "Complete loss of critical functionality affecting all users"
-            },
-            {
-                id: 3,
-                title: "Email Footer Update Request",
-                description: "Retailer requests to change footer text in confirmation emails from 'Call us at...' to 'Contact us at...' for brand consistency.",
-                correctAnswer: "P4",
-                reasoning: "Minimal business impact, cosmetic change, non-essential function"
-            },
-            {
-                id: 4,
-                title: "Password Reset Request",
-                description: "Individual user forgot their password and needs it reset to access their account.",
-                correctAnswer: "P4",
-                reasoning: "Single user affected, standard administrative task"
-            },
-            {
-                id: 5,
-                title: "Multiple Retailers - Incorrect Calculations",
-                description: "Seven retailers report that finance quotes for vehicles over £50k are calculating 15% higher than expected. Affects approximately 30% of their daily quotes. Customers are declining offers.",
-                correctAnswer: "P2",
-                reasoning: "Partial service loss affecting multiple users with significant business impact"
-            },
-            {
-                id: 6,
-                title: "CapHPI Data Import Failed",
-                description: "The overnight CapHPI data import has failed. 12 retailers using CapHPI as their data source are getting outdated vehicle values. Quotes may be inaccurate.",
-                correctAnswer: "P2",
-                reasoning: "Multiple users affected, impacts data accuracy and business operations"
-            },
-            {
-                id: 7,
-                title: "Single Vehicle Quote Error",
-                description: "One retailer reports that one specific vehicle (VIN: XYZ789) is returning an incorrect quote value. All their other vehicles (250+ in stock) are calculating correctly.",
-                correctAnswer: "P3",
-                reasoning: "Limited impact (one user, one vehicle), core services operational, workaround available"
-            },
-            {
-                id: 8,
-                title: "Analytics Export Issue",
-                description: "A retailer cannot export their monthly analytics report to Excel. They can still view all data on screen and take screenshots. Affects this one user only.",
-                correctAnswer: "P3",
-                reasoning: "Limited users affected, workaround available, minor degradation"
-            },
-            {
-                id: 9,
-                title: "User Location Change",
-                description: "User needs their location updated in the system from Manchester branch to London branch for reporting purposes.",
-                correctAnswer: "P4",
-                reasoning: "Single user, administrative change, minimal business impact"
-            },
-            {
-                id: 10,
                 title: "Intermittent Integration Errors",
+                type: "Incident",
+                incident: "Finance calculation issue — Integration: Third Party",
                 description: "Three retailers report that their integration with the finance submission system occasionally fails (about 20% of attempts). Users can retry successfully. Manual workaround available but time-consuming.",
                 correctAnswer: "P3",
                 reasoning: "Limited users, partial degradation with workaround, not complete failure"
             },
             {
-                id: 11,
+                id: 2,
+                title: "Complete API Outage",
+                type: "Problem",
+                incident: "Finance calculation or submission issue — Codeweavers Configuration",
+                description: "The calculation API is returning 500 errors for all retailers across all regions. No quotes can be generated. All users affected. No workaround available.",
+                correctAnswer: "P1",
+                reasoning: "Complete loss of service affecting all users with no workaround"
+            },
+            {
+                id: 3,
+                title: "Single Vehicle Quote Error",
+                type: "Incident",
+                incident: "Finance calculation issue — Vehicle Data: Retailer/Integrator",
+                description: "One retailer reports that one specific vehicle (VIN: XYZ789) is returning an incorrect quote value. All their other vehicles (250+ in stock) are calculating correctly.",
+                correctAnswer: "P3",
+                reasoning: "Limited impact (one user, one vehicle), core services operational"
+            },
+            {
+                id: 4,
+                title: "National Import - Incorrect Manufacturer Contributions",
+                type: "Incident",
+                incident: "Finance calculation issue — National Import: Incorrect Data",
+                description: "The national finance data import has pulled through incorrect manufacturer contributions. Affects all retailers, but only for one specific make/model (Ford Focus). Approximately 40 retailers offering finance on this vehicle with wrong contribution amounts.",
+                correctAnswer: "P2",
+                reasoning: "Multiple users affected with incorrect data that could impact pricing decisions"
+            },
+            {
+                id: 5,
                 title: "VIP Client - Email Notifications",
+                type: "Task",
+                incident: "Notifications enable/disable for user",
                 description: "URGENT: Major client (30% of revenue) requests that quote notification emails be disabled for their account. They say it's urgent because they're receiving too many emails.",
                 correctAnswer: "P4",
-                reasoning: "Trick question! Despite VIP status and 'urgent' label, this is a configuration change with minimal business impact"
+                reasoning: "Despite VIP status and urgent label, this is a configuration change with minimal business impact"
+            },
+            {
+                id: 6,
+                title: "Analytics Export Issue",
+                type: "Incident",
+                incident: "Analytics Report issue or request",
+                description: "A retailer cannot export their monthly analytics report to Excel. They can still view all data on screen and take screenshots. Affects this one user only.",
+                correctAnswer: "P3",
+                reasoning: "Limited users affected, workaround available, minor degradation"
+            },
+            {
+                id: 7,
+                title: "Manufacturer Data Feed Delay",
+                type: "Incident",
+                incident: "Finance calculation issue — Vehicle Data: Manufacturer Data",
+                description: "BMW manufacturer data feed is 48 hours delayed. All BMW vehicles showing outdated pricing and specifications. Affects 30+ retailers with BMW stock. Quotes may be inaccurate for current promotions.",
+                correctAnswer: "P2",
+                reasoning: "Multiple users affected with data accuracy issues impacting business operations"
+            },
+            {
+                id: 8,
+                title: "Volvo Vehicle Reservation System Down",
+                type: "Problem",
+                incident: "Stock issue — Vehicle Data",
+                description: "Volvo's vehicle reservation functionality has completely failed for all their vehicles. All Volvo retailers unable to reserve vehicles for customers. 100% of reservation attempts failing across the platform.",
+                correctAnswer: "P1",
+                reasoning: "Complete loss of critical functionality affecting all users"
+            },
+            {
+                id: 9,
+                title: "Angry Retailer - Single User Access",
+                type: "Incident",
+                incident: "User Verification Issue",
+                description: "ESCALATED BY CEO: Retailer is extremely angry and threatening to cancel contract. Issue: One of their 15 users cannot log in. Other 14 users working fine. User can use colleague's account as temporary workaround.",
+                correctAnswer: "P3",
+                reasoning: "Despite escalation, actual impact is limited to one user with workaround available"
+            },
+            {
+                id: 10,
+                title: "Password Reset Request",
+                type: "Task",
+                incident: "Password Reset",
+                description: "Individual user forgot their password and needs it reset to access their account.",
+                correctAnswer: "P4",
+                reasoning: "Single user affected, standard administrative task"
+            },
+            {
+                id: 11,
+                title: "User Location Change",
+                type: "Task",
+                incident: "User Location Change",
+                description: "User needs their location updated in the system from Manchester branch to London branch for reporting purposes.",
+                correctAnswer: "P4",
+                reasoning: "Single user, administrative change, minimal business impact"
             },
             {
                 id: 12,
-                title: "Angry Retailer - Single User Access",
-                description: "ESCALATED BY CEO: Retailer is extremely angry and threatening to cancel contract. Issue: One of their 15 users cannot log in. Other 14 users working fine. User can use colleague's account as temporary workaround.",
+                title: "CapHPI Single Vehicle Data Error",
+                type: "Incident",
+                incident: "Finance calculation issue — Vehicle Data: CapHPI",
+                description: "One retailer reports that one specific vehicle (VRM: AB12 CDE) has an incorrect CapHPI valuation. The vehicle is showing £15,000 value when it should be £18,000. Only this one retailer has this vehicle in their stock.",
                 correctAnswer: "P3",
-                reasoning: "Trick question! Despite escalation and emotion, actual impact is limited to one user with workaround available"
+                reasoning: "Single user affected, single vehicle, limited impact"
             },
             {
                 id: 13,
-                title: "Third-Party Lender Integration Down",
-                description: "Integration with Premium Finance Ltd has stopped working. This affects 18 retailers who use this lender. They cannot submit applications to this lender but can still use other lenders.",
+                title: "Autotrader Calculator - Incorrect APR Display",
+                type: "Incident",
+                incident: "Finance calculation issue — Integrator Configuration",
+                description: "Autotrader's finance calculator integration is displaying incorrect APR rates for all retailers using their platform. Affects 15 retailers. Issue appears to be in their calculator configuration, not our API.",
                 correctAnswer: "P2",
-                reasoning: "Multiple users affected with significant impact, though alternative workflow exists"
+                reasoning: "Multiple users affected via integrator with incorrect rate display"
             },
             {
                 id: 14,
-                title: "Bespoke Import - Data Refresh Needed",
-                description: "Retailer's bespoke vehicle data import needs to be manually refreshed. Their stock feed stopped updating overnight. Affects one retailer with 200 vehicles showing stale data.",
-                correctAnswer: "P3",
-                reasoning: "Single user affected, data degradation but not complete loss, manual process available"
-            },
-            {
-                id: 15,
-                title: "CMS Content Update",
-                description: "Retailer wants to update the welcome message on their finance application landing page to mention a new promotion.",
-                correctAnswer: "P4",
-                reasoning: "Minor content change, non-critical, low business impact"
-            },
-            {
-                id: 16,
-                title: "Calculation Issue - All Electric Vehicles",
-                description: "All retailers report that finance calculations for electric vehicles are failing with error messages. Traditional fuel vehicles work fine. Affects 100% of EV quotes (approximately 15% of total quote volume).",
-                correctAnswer: "P2",
-                reasoning: "All users affected but only for subset of vehicles, significant business impact for affected category"
-            },
-            {
-                id: 17,
-                title: "Organisation Configuration Change",
+                title: "Finance Term Configuration Change",
+                type: "Task",
+                incident: "Finance Product Amendment",
                 description: "Retailer needs their organization settings updated to change their default finance term from 36 months to 48 months for new quotes.",
                 correctAnswer: "P4",
                 reasoning: "Configuration change with low business impact, single organization"
             },
             {
-                id: 18,
-                title: "National Data Import - Incorrect Pricing",
-                description: "The national vehicle data import has pulled incorrect manufacturer pricing for one specific make/model. Affects all retailers, but only for this one vehicle model (Ford Focus). Approximately 40 retailers have this vehicle in stock.",
+                id: 15,
+                title: "Configuration Error - One Retailer Multiple Vehicles",
+                type: "Incident",
+                incident: "Finance calculation or submission issue — Codeweavers Configuration",
+                description: "One retailer reports that finance calculations are failing for all their electric vehicles (45 EVs in their stock). Investigation suggests a Codeweavers configuration error specific to their account. Their petrol/diesel vehicles calculate correctly.",
+                correctAnswer: "P3",
+                reasoning: "Single user affected for subset of vehicles, configuration issue"
+            },
+            {
+                id: 16,
+                title: "Mercedes POS - Finance Application Error",
+                type: "Incident",
+                incident: "Finance calculation issue — Integration: Third Party",
+                description: "Mercedes Point of Sale system is unable to progress with finance applications due to incorrect calculations. All Mercedes dealerships affected. Customers cannot complete finance applications at point of sale.",
+                correctAnswer: "P1",
+                reasoning: "Complete loss of critical finance application functionality for all Mercedes dealers"
+            },
+            {
+                id: 17,
+                title: "Lender API Submission Timeout",
+                type: "Incident",
+                incident: "Finance submission issue — Integration: Lender",
+                description: "Motonovo Finance API is timing out for all submission attempts. 25+ retailers use this as their primary lender. Submissions are failing but quotes still calculate. Critical for business operations.",
                 correctAnswer: "P2",
-                reasoning: "Multiple users affected with incorrect data that could impact pricing decisions"
+                reasoning: "Multiple users unable to submit applications to primary lender"
+            },
+            {
+                id: 18,
+                title: "Premium Finance Ltd - Calculations Not Displaying",
+                type: "Incident",
+                incident: "Finance calculation issue — Integration: Lender",
+                description: "Premium Finance Ltd calculations are not displaying for multiple retailer locations (8 locations affected). Customers can see other lenders' quotes but Premium Finance options are missing. These retailers rely heavily on this lender.",
+                correctAnswer: "P2",
+                reasoning: "Multiple users affected with significant impact on primary lender functionality"
+            },
+            {
+                id: 19,
+                title: "Multiple Retailers - Incorrect Calculations",
+                type: "Incident",
+                incident: "Finance calculation issue — National Import: Incorrect Data",
+                description: "Seven retailers report that finance quotes for vehicles over £50k are calculating 15% higher than expected. Affects approximately 30% of their daily quotes. Customers are declining offers.",
+                correctAnswer: "P2",
+                reasoning: "Partial service loss affecting multiple users with significant business impact"
+            },
+            {
+                id: 20,
+                title: "Privacy Policy Content Update",
+                type: "Task",
+                incident: "CMS Change",
+                description: "Retailer wants to add additional privacy policy disclosures to their finance application page to comply with updated legal requirements.",
+                correctAnswer: "P4",
+                reasoning: "Minor content change, non-urgent, low business impact"
             }
         ];
 
@@ -1529,10 +1592,10 @@
             const progressTracker = document.getElementById('progressTracker');
             const submitButton = document.getElementById('submitButton');
 
-            progressTracker.innerHTML = `Classified: <strong>${answeredCount} of 18</strong> tickets`;
+            progressTracker.innerHTML = `Classified: <strong>${answeredCount} of 20</strong> tickets`;
 
             // Enable submit button when all 18 are done
-            if (answeredCount === 18) {
+            if (answeredCount === 20) {
                 submitButton.disabled = false;
                 submitButton.style.opacity = '1';
                 submitButton.innerHTML = '📧 Submit Answers - All Complete!';
@@ -1540,8 +1603,8 @@
         }
 
         function submitTeamAnswers() {
-            if (!selectedTeam || Object.keys(teamAnswers[selectedTeam]).length !== 18) {
-                alert('Please complete all 18 tickets before submitting!');
+            if (!selectedTeam || Object.keys(teamAnswers[selectedTeam]).length !== 20) {
+                alert('Please complete all 20 tickets before submitting!');
                 return;
             }
 
@@ -1599,135 +1662,13 @@
 
         // Practice Scenarios section removed
 
-        // Team Reveal System
-        const teamAssignments = {
-            'Jason': 'dragons',
-            'Richard': 'dragons',
-            'Lee': 'dragons',
-            'Leigh': 'dinosaurs',
-            'Jack': 'dinosaurs',
-            'Wesley': 'dinosaurs',
-            'Alex': 'dolphins',
-            'Danica': 'dolphins',
-            'Doug': 'dolphins'
-        };
-
-        const teamMembers = {
-            'dragons': ['Jason', 'Richard', 'Lee'],
-            'dinosaurs': ['Leigh', 'Jack', 'Wesley'],
-            'dolphins': ['Alex', 'Danica', 'Doug']
-        };
-
-        let userTeam = null;
-
-        function assignRandomTeam() {
-            if (!userTeam) {
-                const teams = ['dragons', 'dinosaurs', 'dolphins'];
-                userTeam = teams[Math.floor(Math.random() * teams.length)];
-                localStorage.setItem('userTeam', userTeam);
-            }
-            return userTeam;
-        }
-
-        function revealTeam(clickedTeam) {
-            if (!userTeam) {
-                userTeam = localStorage.getItem('userTeam') || assignRandomTeam();
-            }
-
-            const resultDiv = document.getElementById('teamRevealResult');
-            const buttonsDiv = document.getElementById('teamRevealButtons');
-            const continueBtn = document.getElementById('continueAfterReveal');
-
-            if (clickedTeam === userTeam) {
-                // SUCCESS! Found their team
-                const teamNames = {
-                    'dragons': 'DRAGONS',
-                    'dinosaurs': 'DINOSAURS',
-                    'dolphins': 'DOLPHINS'
-                };
-
-                const teamEmojis = {
-                    'dragons': '🐉',
-                    'dinosaurs': '🦕',
-                    'dolphins': '🐬'
-                };
-
-                const teamColors = {
-                    'dragons': 'linear-gradient(135deg, #d32f2f 0%, #f44336 100%)',
-                    'dinosaurs': 'linear-gradient(135deg, #388e3c 0%, #4caf50 100%)',
-                    'dolphins': 'linear-gradient(135deg, #1976d2 0%, #2196f3 100%)'
-                };
-
-                // Create confetti
-                createConfetti();
-
-                // Flash screen with team color
-                document.body.style.transition = 'background 0.5s';
-                document.body.style.background = teamColors[userTeam];
-                setTimeout(() => {
-                    document.body.style.background = '#f8f9fa';
-                }, 1000);
-
-                // Hide buttons
-                buttonsDiv.style.display = 'none';
-
-                // Show result
-                resultDiv.style.display = 'block';
-                resultDiv.style.background = teamColors[userTeam];
-                resultDiv.style.color = 'white';
-                resultDiv.innerHTML = `
-                    <div style="font-size: 5em; margin-bottom: 20px;">${teamEmojis[userTeam]}</div>
-                    <h2 style="font-size: 3em; margin-bottom: 30px; color: white;">YOU'RE ON TEAM ${teamNames[userTeam]}!</h2>
-                    <div style="background: rgba(255,255,255,0.2); padding: 30px; border-radius: 15px; margin-top: 30px;">
-                        <h3 style="font-size: 1.8em; margin-bottom: 20px; color: white;">Your Teammates:</h3>
-                        <p style="font-size: 1.5em; line-height: 1.8; color: white;">${teamMembers[userTeam].join(' • ')}</p>
-                    </div>
-                `;
-
-                // Enable continue button
-                continueBtn.style.opacity = '1';
-                continueBtn.style.pointerEvents = 'auto';
-
+        // Team Reveal - Simple toggle
+        function toggleTeam(teamName) {
+            const namesDiv = document.getElementById(teamName + '-names');
+            if (namesDiv.style.display === 'none') {
+                namesDiv.style.display = 'block';
             } else {
-                // Wrong team - shake animation
-                const buttons = document.querySelectorAll('.team-reveal-btn');
-                const clickedButton = event.target;
-
-                clickedButton.classList.add('shake-animation');
-                setTimeout(() => {
-                    clickedButton.classList.remove('shake-animation');
-                }, 500);
-
-                // Show temporary message
-                if (!document.getElementById('wrongTeamMsg')) {
-                    const msg = document.createElement('div');
-                    msg.id = 'wrongTeamMsg';
-                    msg.style.cssText = 'text-align: center; margin-top: 20px; padding: 20px; background: #f8d7da; color: #721c24; border-radius: 10px; font-size: 1.2em;';
-                    msg.innerHTML = '❌ Not your team - try another!';
-                    buttonsDiv.appendChild(msg);
-
-                    setTimeout(() => {
-                        msg.remove();
-                    }, 2000);
-                }
-            }
-        }
-
-        function createConfetti() {
-            const colors = ['#f44336', '#e91e63', '#9c27b0', '#673ab7', '#3f51b5', '#2196f3', '#03a9f4', '#00bcd4', '#009688', '#4caf50', '#8bc34a', '#cddc39', '#ffeb3b', '#ffc107', '#ff9800', '#ff5722'];
-
-            for (let i = 0; i < 50; i++) {
-                setTimeout(() => {
-                    const confetti = document.createElement('div');
-                    confetti.className = 'confetti-piece';
-                    confetti.style.left = Math.random() * 100 + '%';
-                    confetti.style.background = colors[Math.floor(Math.random() * colors.length)];
-                    confetti.style.animationDelay = Math.random() * 0.3 + 's';
-                    confetti.style.animationDuration = (Math.random() * 2 + 2) + 's';
-                    document.body.appendChild(confetti);
-
-                    setTimeout(() => confetti.remove(), 5000);
-                }, i * 30);
+                namesDiv.style.display = 'none';
             }
         }
 
