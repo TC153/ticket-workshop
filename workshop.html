@@ -1,0 +1,1741 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ticket Prioritization Workshop</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+
+        .nav {
+            display: flex;
+            background: #f8f9fa;
+            border-bottom: 3px solid #667eea;
+            overflow-x: auto;
+        }
+
+        .nav-btn {
+            flex: 1;
+            padding: 20px;
+            border: none;
+            background: transparent;
+            cursor: pointer;
+            font-size: 1em;
+            font-weight: 600;
+            color: #555;
+            transition: all 0.3s;
+            min-width: 150px;
+        }
+
+        .nav-btn:hover {
+            background: #e9ecef;
+        }
+
+        .nav-btn.active {
+            background: white;
+            color: #667eea;
+            border-bottom: 3px solid #667eea;
+        }
+
+        .content {
+            padding: 40px;
+            min-height: 500px;
+        }
+
+        .section {
+            display: none;
+        }
+
+        .section.active {
+            display: block;
+            animation: fadeIn 0.5s;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Slides */
+        .slide {
+            display: none;
+            padding: 20px;
+        }
+
+        .slide.active {
+            display: block;
+        }
+
+        .slide h2 {
+            color: #667eea;
+            font-size: 2em;
+            margin-bottom: 20px;
+        }
+
+        .slide h3 {
+            color: #764ba2;
+            font-size: 1.5em;
+            margin: 30px 0 15px 0;
+        }
+
+        .slide p, .slide li {
+            font-size: 1.1em;
+            line-height: 1.8;
+            color: #333;
+            margin-bottom: 15px;
+        }
+
+        .slide ul {
+            margin-left: 30px;
+        }
+
+        .severity-box {
+            background: #f8f9fa;
+            border-left: 5px solid #667eea;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+
+        .severity-box.p1 { border-left-color: #dc3545; }
+        .severity-box.p2 { border-left-color: #fd7e14; }
+        .severity-box.p3 { border-left-color: #ffc107; }
+        .severity-box.p4 { border-left-color: #28a745; }
+
+        .severity-box h4 {
+            color: #333;
+            margin-bottom: 10px;
+            font-size: 1.3em;
+        }
+
+        .slide-controls {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 2px solid #e9ecef;
+        }
+
+        .btn {
+            padding: 12px 30px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-primary {
+            background: #667eea;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #5568d3;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-secondary {
+            background: #6c757d;
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background: #5a6268;
+        }
+
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        /* Quiz */
+        .quiz-question {
+            background: #f8f9fa;
+            padding: 30px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+        }
+
+        .quiz-question h3 {
+            color: #333;
+            margin-bottom: 20px;
+            font-size: 1.3em;
+        }
+
+        .quiz-options {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .quiz-option {
+            padding: 15px 20px;
+            background: white;
+            border: 2px solid #dee2e6;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .quiz-option:hover {
+            border-color: #667eea;
+            transform: translateX(5px);
+        }
+
+        .quiz-option.selected {
+            border-color: #667eea;
+            background: #f0f3ff;
+        }
+
+        .quiz-option.correct {
+            border-color: #28a745;
+            background: #d4edda;
+        }
+
+        .quiz-option.incorrect {
+            border-color: #dc3545;
+            background: #f8d7da;
+        }
+
+        .feedback {
+            margin-top: 15px;
+            padding: 15px;
+            border-radius: 8px;
+            font-weight: 600;
+        }
+
+        .feedback.correct {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .feedback.incorrect {
+            background: #f8d7da;
+            color: #721c24;
+        }
+
+        /* Team Competition */
+        .team-selector {
+            background: #f8f9fa;
+            padding: 30px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+        }
+
+        .team-selector h3 {
+            margin-bottom: 20px;
+            color: #333;
+        }
+
+        .team-buttons {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .team-btn {
+            flex: 1;
+            min-width: 150px;
+            padding: 20px;
+            border: 3px solid #dee2e6;
+            border-radius: 10px;
+            background: white;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 1.2em;
+            font-weight: 600;
+        }
+
+        .team-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .team-btn.dragons {
+            border-color: #dc3545;
+            color: #dc3545;
+        }
+
+        .team-btn.dragons.selected {
+            background: #dc3545;
+            color: white;
+        }
+
+        .team-btn.dinosaurs {
+            border-color: #28a745;
+            color: #28a745;
+        }
+
+        .team-btn.dinosaurs.selected {
+            background: #28a745;
+            color: white;
+        }
+
+        .team-btn.dolphins {
+            border-color: #007bff;
+            color: #007bff;
+        }
+
+        .team-btn.dolphins.selected {
+            background: #007bff;
+            color: white;
+        }
+
+        .ticket-card {
+            background: white;
+            border: 2px solid #dee2e6;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 20px;
+            cursor: move;
+        }
+
+        .ticket-card h4 {
+            color: #333;
+            margin-bottom: 10px;
+            font-size: 1.2em;
+        }
+
+        .ticket-card p {
+            color: #666;
+            line-height: 1.6;
+        }
+
+        .priority-columns {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .priority-column {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 20px;
+            min-height: 300px;
+        }
+
+        .priority-column h3 {
+            text-align: center;
+            margin-bottom: 20px;
+            padding: 10px;
+            border-radius: 8px;
+            color: white;
+        }
+
+        .priority-column.p1 h3 { background: #dc3545; }
+        .priority-column.p2 h3 { background: #fd7e14; }
+        .priority-column.p3 h3 { background: #ffc107; color: #333; }
+        .priority-column.p4 h3 { background: #28a745; }
+
+        .drop-zone {
+            min-height: 200px;
+            border: 2px dashed #dee2e6;
+            border-radius: 8px;
+            padding: 10px;
+        }
+
+        .drop-zone.drag-over {
+            background: #e7f3ff;
+            border-color: #667eea;
+        }
+
+        .leaderboard {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 30px;
+            margin-bottom: 30px;
+        }
+
+        .leaderboard h3 {
+            margin-bottom: 20px;
+            color: #333;
+            text-align: center;
+        }
+
+        .team-score {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 20px;
+            background: white;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            font-size: 1.2em;
+            font-weight: 600;
+        }
+
+        .team-score.dragons { border-left: 5px solid #dc3545; }
+        .team-score.dinosaurs { border-left: 5px solid #28a745; }
+        .team-score.dolphins { border-left: 5px solid #007bff; }
+
+        .comparison-view {
+            margin-top: 30px;
+        }
+
+        .comparison-ticket {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+
+        .comparison-ticket h4 {
+            color: #333;
+            margin-bottom: 15px;
+        }
+
+        .team-answers {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .team-answer {
+            padding: 10px;
+            border-radius: 8px;
+            text-align: center;
+            font-weight: 600;
+        }
+
+        .team-answer.match {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .team-answer.outlier {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        .breach-analysis {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 30px;
+            margin-bottom: 20px;
+        }
+
+        .breach-question {
+            margin-bottom: 25px;
+        }
+
+        .breach-question label {
+            display: block;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 10px;
+            font-size: 1.1em;
+        }
+
+        .breach-question input,
+        .breach-question textarea,
+        .breach-question select {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #dee2e6;
+            border-radius: 8px;
+            font-size: 1em;
+            font-family: inherit;
+        }
+
+        .breach-question textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 1.8em;
+            }
+
+            .nav-btn {
+                font-size: 0.9em;
+                padding: 15px 10px;
+            }
+
+            .content {
+                padding: 20px;
+            }
+
+            .priority-columns {
+                grid-template-columns: 1fr;
+            }
+
+            .team-answers {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .info-box {
+            background: #cfe2ff;
+            border-left: 5px solid #0d6efd;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+
+        .warning-box {
+            background: #fff3cd;
+            border-left: 5px solid #ffc107;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+
+        .success-box {
+            background: #d1e7dd;
+            border-left: 5px solid #28a745;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+
+        .figma-link {
+            display: inline-block;
+            background: #667eea;
+            color: white;
+            padding: 15px 30px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1em;
+            transition: all 0.3s;
+            margin: 20px 0;
+        }
+
+        .figma-link:hover {
+            background: #5568d3;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .slide-counter {
+            text-align: center;
+            color: #6c757d;
+            margin-top: 20px;
+            font-size: 0.9em;
+        }
+
+        /* Team Reveal Styles */
+        .team-reveal-btn:hover {
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3) !important;
+        }
+
+        .team-reveal-btn:active {
+            transform: translateY(0) scale(0.98);
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-10px); }
+            75% { transform: translateX(10px); }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.8); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        @keyframes confetti {
+            0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+        }
+
+        .confetti-piece {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            background: #f0f;
+            top: 0;
+            animation: confetti 3s ease-out forwards;
+        }
+
+        .shake-animation {
+            animation: shake 0.5s;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🎯 Ticket Prioritization Workshop</h1>
+            <p>Mastering SLA Management & Support Excellence</p>
+        </div>
+
+        <nav class="nav">
+            <button class="nav-btn active" onclick="showSection('welcome')">Welcome</button>
+            <button class="nav-btn" onclick="showSection('team-reveal')">Team Reveal</button>
+            <button class="nav-btn" onclick="showSection('slides')">SLA Education</button>
+            <button class="nav-btn" onclick="showSection('quiz')">Quiz</button>
+            <button class="nav-btn" onclick="showSection('competition')">Team Competition</button>
+            <button class="nav-btn" onclick="showSection('comparison')">Results & Discussion</button>
+            <button class="nav-btn" onclick="showSection('breach')">Breach Analysis</button>
+            <button class="nav-btn" onclick="showSection('decision-tree')">Decision Tree</button>
+        </nav>
+
+        <div class="content">
+            <!-- Welcome Section -->
+            <div id="welcome" class="section active">
+                <h2 style="color: #667eea; margin-bottom: 20px;">Welcome to the Ticket Prioritization Workshop!</h2>
+
+                <div class="info-box">
+                    <h3 style="margin-bottom: 10px;">Workshop Overview</h3>
+                    <p><strong>Time:</strong> 10:00 AM - 4:00 PM</p>
+                    <p><strong>Teams:</strong> Dragons 🐉 | Dinosaurs 🦕 | Dolphins 🐬</p>
+                </div>
+
+                <h3 style="color: #764ba2; margin: 30px 0 15px 0;">Today's Journey</h3>
+                <ul style="line-height: 2; font-size: 1.1em;">
+                    <li><strong>10:00-10:20</strong> - Introduction & Context</li>
+                    <li><strong>10:20-10:50</strong> - SLA Education Module</li>
+                    <li><strong>10:50-11:05</strong> - Comprehension Quiz</li>
+                    <li><strong>11:05-11:20</strong> - ☕ Morning Break</li>
+                    <li><strong>11:20-12:00</strong> - Team Competition: Ticket Triage Challenge</li>
+                    <li><strong>12:00-1:00</strong> - 🍽️ Lunch Break</li>
+                    <li><strong>1:00-2:00</strong> - Real-World Breach Analysis</li>
+                    <li><strong>2:00-2:15</strong> - ☕ Afternoon Break</li>
+                    <li><strong>2:15-3:30</strong> - Collaborative Decision Tree Activity</li>
+                    <li><strong>3:30-4:00</strong> - Wrap-up & Commitment</li>
+                </ul>
+
+                <div class="success-box" style="margin-top: 30px;">
+                    <h3 style="margin-bottom: 10px;">What You'll Learn</h3>
+                    <p>✅ Master the 4 severity levels and SLA requirements<br>
+                    ✅ Confidently prioritize tickets based on business impact<br>
+                    ✅ Understand consequences of SLA breaches<br>
+                    ✅ Build a shared framework for handling edge cases<br>
+                    ✅ Take ownership of client relationships with confidence</p>
+                </div>
+
+                <div style="text-align: center; margin-top: 40px;">
+                    <button class="btn btn-primary" onclick="showSection('slides')">Let's Get Started! →</button>
+                </div>
+            </div>
+
+            <!-- Team Reveal Section -->
+            <div id="team-reveal" class="section">
+                <h2 style="color: #667eea; margin-bottom: 30px; text-align: center;">🎉 Discover Your Team! 🎉</h2>
+
+                <div class="info-box" style="text-align: center; margin-bottom: 40px;">
+                    <p style="font-size: 1.2em; margin-bottom: 15px;">Ready to find out which team you're on?</p>
+                    <p style="font-size: 1.1em; color: #6c757d;">Click a team button below to reveal if that's YOUR team!</p>
+                </div>
+
+                <div id="teamRevealButtons" style="max-width: 600px; margin: 0 auto;">
+                    <button class="team-reveal-btn dragons-btn" onclick="revealTeam('dragons')" style="background: linear-gradient(135deg, #d32f2f 0%, #f44336 100%); color: white; width: 100%; padding: 30px; font-size: 1.5em; border: none; border-radius: 15px; margin-bottom: 20px; cursor: pointer; box-shadow: 0 4px 15px rgba(211, 47, 47, 0.3); transition: transform 0.2s, box-shadow 0.2s;">
+                        🐉 Team Dragons - Click to Reveal
+                    </button>
+
+                    <button class="team-reveal-btn dinosaurs-btn" onclick="revealTeam('dinosaurs')" style="background: linear-gradient(135deg, #388e3c 0%, #4caf50 100%); color: white; width: 100%; padding: 30px; font-size: 1.5em; border: none; border-radius: 15px; margin-bottom: 20px; cursor: pointer; box-shadow: 0 4px 15px rgba(56, 142, 60, 0.3); transition: transform 0.2s, box-shadow 0.2s;">
+                        🦕 Team Dinosaurs - Click to Reveal
+                    </button>
+
+                    <button class="team-reveal-btn dolphins-btn" onclick="revealTeam('dolphins')" style="background: linear-gradient(135deg, #1976d2 0%, #2196f3 100%); color: white; width: 100%; padding: 30px; font-size: 1.5em; border: none; border-radius: 15px; margin-bottom: 20px; cursor: pointer; box-shadow: 0 4px 15px rgba(25, 118, 210, 0.3); transition: transform 0.2s, box-shadow 0.2s;">
+                        🐬 Team Dolphins - Click to Reveal
+                    </button>
+                </div>
+
+                <div id="teamRevealResult" style="display: none; text-align: center; margin-top: 50px; padding: 40px; border-radius: 20px; animation: fadeIn 0.5s;">
+                    <!-- Result will be shown here -->
+                </div>
+
+                <div style="text-align: center; margin-top: 40px;">
+                    <button class="btn btn-primary" onclick="showSection('slides')" style="opacity: 0.3; pointer-events: none;" id="continueAfterReveal">
+                        Continue to Workshop →
+                    </button>
+                </div>
+            </div>
+
+            <!-- Slides Section -->
+            <div id="slides" class="section">
+                <div id="slide-1" class="slide active">
+                    <h2>Why Ticket Prioritization Matters</h2>
+
+                    <div class="info-box">
+                        <h3>The Big Picture</h3>
+                        <p>Every ticket represents a real client issue. How we prioritize directly impacts:</p>
+                        <ul>
+                            <li><strong>Client Trust:</strong> Meeting SLAs builds confidence and loyalty</li>
+                            <li><strong>Business Operations:</strong> Critical issues need immediate attention</li>
+                            <li><strong>Team Efficiency:</strong> Right priorities = right focus</li>
+                            <li><strong>Contract Compliance:</strong> SLAs are contractual commitments</li>
+                        </ul>
+                    </div>
+
+                    <h3>Building Shared Understanding Across the Organization</h3>
+                    <p>The goal of today's workshop is to create alignment on priority definitions:</p>
+
+                    <div class="success-box">
+                        <h4 style="margin-bottom: 10px;">Why Alignment Matters</h4>
+                        <p><strong>Support:</strong> Needs clear, consistent criteria to prioritize work effectively</p>
+                        <p><strong>Commercial:</strong> Needs to set accurate expectations with clients about response times</p>
+                        <p><strong>Development:</strong> Needs to understand impact when building and maintaining systems</p>
+                        <p><strong>Clients:</strong> Need to understand what constitutes genuine urgency</p>
+                    </div>
+
+                    <div class="info-box">
+                        <h4 style="margin-bottom: 10px;">Our Approach</h4>
+                        <p><strong>Step 1:</strong> Build internal shared understanding of priority definitions (that's today!)</p>
+                        <p><strong>Step 2:</strong> Align across Support, Commercial, and Development teams</p>
+                        <p><strong>Step 3:</strong> Share this framework with clients for transparency</p>
+                        <p><strong>Result:</strong> Everyone speaks the same language about priorities</p>
+                    </div>
+
+                    <p style="font-size: 1.2em; margin-top: 30px;"><strong>Today's Goal:</strong> Build that internal shared understanding. When we all know what P1 (Urgent) actually means vs P4 (Low), we can confidently apply it and communicate it!</p>
+                </div>
+
+                <div id="slide-2" class="slide">
+                    <h2>Understanding SLAs (Service Level Agreements)</h2>
+
+                    <h3>What is an SLA?</h3>
+                    <p>An SLA is a <strong>contractual commitment</strong> that defines:</p>
+                    <ul>
+                        <li>What level of service clients can expect</li>
+                        <li>How quickly we'll respond to different types of issues</li>
+                        <li>How we measure and track our performance</li>
+                    </ul>
+
+                    <div class="info-box">
+                        <h3>Our Service Tiers</h3>
+                        <p>We offer three support packages with different response time commitments:</p>
+                        <ul>
+                            <li><strong>Standard Support:</strong> Independent retailers, smaller dealer groups, franchise dealer groups - included with all Codeweavers products</li>
+                            <li><strong>Advanced Support:</strong> Broker/partnership integrations, smaller lender partners - faster response times</li>
+                            <li><strong>Dedicated Support:</strong> Large lenders (Motonovo, Alphabet, Novuna), OEMs (Volvo), Enterprise (Autotrader, Amazon) - premium service</li>
+                        </ul>
+                    </div>
+
+                    <div class="info-box">
+                        <h3>Example Response Times (First Reply)</h3>
+                        <p><strong>Priority 1 (Urgent):</strong> 30 min to 1 hour depending on tier</p>
+                        <p><strong>Priority 2 (High):</strong> 1 to 4 hours depending on tier</p>
+                        <p><strong>Priority 3 (Normal):</strong> 4 to 8 hours depending on tier</p>
+                        <p><strong>Priority 4 (Low):</strong> 4 to 16 hours depending on tier</p>
+                        <p style="margin-top: 10px; font-style: italic;">Note: All measured in business hours (Mon-Fri, 09:00-17:30 UK time)</p>
+                    </div>
+
+                    <h3>Why SLAs Matter</h3>
+                    <p><strong>For Clients:</strong> Clear expectations and peace of mind that urgent issues get immediate attention</p>
+                    <p><strong>For Us:</strong> Provides structure to prioritize work and deliver consistent service</p>
+                    <p><strong>For the Business:</strong> Meeting SLAs = client retention and sustainable growth</p>
+
+                    <div class="warning-box">
+                        <h4>Key Point: SLA Targets are Percentage-Based</h4>
+                        <p>We commit to meeting targets for a <strong>percentage of tickets</strong>, not every single ticket (e.g., "90% of P1 tickets within 1 hour"). This allows flexibility for exceptional circumstances while maintaining accountability.</p>
+                    </div>
+                </div>
+
+                <div id="slide-3" class="slide">
+                    <h2>How We Measure SLAs: The Three Metrics</h2>
+
+                    <div class="severity-box p1">
+                        <h4>📬 First Reply Time</h4>
+                        <p><strong>What it measures:</strong> Time between ticket submission and first public response from support</p>
+                        <p><strong>When it starts:</strong> When the ticket is created</p>
+                        <p><strong>When it stops:</strong> When an agent posts the first public reply</p>
+                        <p><strong>Why it matters:</strong> Clients need to know we've seen their issue and are on it</p>
+                    </div>
+
+                    <div class="severity-box p2">
+                        <h4>🔄 Ongoing Update Time (Pausable)</h4>
+                        <p><strong>What it measures:</strong> Maximum time between updates while we're actively working on the issue</p>
+                        <p><strong>When it pauses:</strong> When ticket is "Pending" (waiting for client or third-party information)</p>
+                        <p><strong>When it resumes:</strong> When we can continue working on the issue</p>
+                        <p><strong>Why it matters:</strong> Ensures regular communication even on complex issues requiring extended investigation</p>
+                    </div>
+
+                    <div class="severity-box p3">
+                        <h4>✅ Resolution Time (When Applicable)</h4>
+                        <p><strong>What it measures:</strong> Time from ticket creation to resolution (for some support tiers)</p>
+                        <p><strong>Why it matters:</strong> Full lifecycle commitment for premium clients</p>
+                        <p style="margin-top: 10px; font-style: italic;">Note: All timers measure <strong>business hours only</strong> (Mon-Fri, 09:00-17:30 UK time, excluding bank holidays)</p>
+                    </div>
+
+                    <div class="warning-box" style="margin-top: 30px;">
+                        <h4>💰 The Financial Impact</h4>
+                        <p><strong>SLA breaches have real costs:</strong></p>
+                        <ul>
+                            <li>We may need to provide <strong>service credits</strong> to clients</li>
+                            <li>We may need to provide <strong>free development time</strong> as compensation</li>
+                            <li>This means support decisions can directly impact revenue</li>
+                            <li>Getting priority right isn't just about service quality - it's about protecting the business</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div id="slide-4" class="slide">
+                    <h2>The 4 Priority Levels</h2>
+                    <p style="font-size: 1.1em; margin-bottom: 30px;">Let's break down each priority level and what it really means:</p>
+
+                    <div class="severity-box p1">
+                        <h4>🚨 Priority 1 (Urgent)</h4>
+                        <p><strong>Definition:</strong> A business-critical issue where the system is completely unavailable, causing significant operational impact. No workaround is available.</p>
+                        <p><strong>Examples:</strong></p>
+                        <ul>
+                            <li>Complete platform outage</li>
+                            <li>All submissions failing across multiple sites</li>
+                            <li>All quotes failing across multiple vehicles and lenders</li>
+                            <li>Performance degradation affecting members at multiple locations</li>
+                        </ul>
+                        <p><strong>Key Question:</strong> Is the system completely unavailable with significant operational impact?</p>
+                    </div>
+
+                    <div class="severity-box p2">
+                        <h4>⚠️ Priority 2 (High)</h4>
+                        <p><strong>Definition:</strong> A serious issue with multiple instances/cases of failure affecting critical functionality. No workaround is available.</p>
+                        <p><strong>Examples:</strong></p>
+                        <ul>
+                            <li>All members at a single site unable to work</li>
+                            <li>A core function failing across multiple cases (e.g., 5+ submissions failing, 5+ quotes failing for different vehicles)</li>
+                            <li>Key application feature completely unavailable</li>
+                        </ul>
+                        <p><strong>Key Question:</strong> Are there multiple instances (5+) of critical functionality failing with no workaround?</p>
+                    </div>
+                </div>
+
+                <div id="slide-5" class="slide">
+                    <h2>The 4 Priority Levels (continued)</h2>
+
+                    <div class="severity-box p3">
+                        <h4>⚡ Priority 3 (Normal)</h4>
+                        <p><strong>Definition:</strong> An issue causing partial service disruption with limited business impact. A workaround is available.</p>
+                        <p><strong>Examples:</strong></p>
+                        <ul>
+                            <li>A single feature or function unavailable but alternative method exists</li>
+                            <li>A small number of isolated cases (fewer than 5 submissions, quotes, or similar)</li>
+                            <li>Intermittent errors that do not prevent work from continuing</li>
+                        </ul>
+                        <p><strong>Key Question:</strong> Are there fewer than 5 cases/instances, with a workaround available?</p>
+                    </div>
+
+                    <div class="severity-box p4">
+                        <h4>✅ Priority 4 (Low)</h4>
+                        <p><strong>Definition:</strong> A minor issue with minimal business impact and low urgency. Typically affects a single member.</p>
+                        <p><strong>Examples:</strong></p>
+                        <ul>
+                            <li>Cosmetic or display issues</li>
+                            <li>Minor functionality queries</li>
+                            <li>Feature requests or general questions</li>
+                        </ul>
+                        <p><strong>Key Question:</strong> Is this a minor issue affecting one person with minimal impact?</p>
+                    </div>
+
+                    <div class="warning-box">
+                        <h4>Important Note on Feature Requests & Future Work!</h4>
+                        <p><strong>Feature Requests should be redirected OUT of Zendesk:</strong></p>
+                        <ul>
+                            <li>Account Managers should raise them as an opportunity</li>
+                            <li>Go through the pipeline process (not support tickets)</li>
+                        </ul>
+                        <p style="margin-top: 15px;"><strong>"Future Sprint" Status:</strong></p>
+                        <ul>
+                            <li>Sometimes work gets downgraded from incident to future sprint</li>
+                            <li>Not big enough for pipeline, but not impactful enough to be an incident</li>
+                            <li>Use Zendesk status <strong>"Future Sprint"</strong> (similar to "Root Cause")</li>
+                            <li>Support manages communication, but <strong>not held to SLA requirements</strong></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div id="slide-6" class="slide">
+                    <h2>Consequences of SLA Breaches</h2>
+                    <p style="font-size: 1.1em; margin-bottom: 20px;">Understanding what's at stake when we miss our commitments:</p>
+
+                    <h3>Impact on Client Relationships</h3>
+                    <ul>
+                        <li><strong>Loss of Trust:</strong> Clients lose confidence in our ability to support them</li>
+                        <li><strong>Escalations:</strong> Issues get escalated to management, creating unnecessary stress</li>
+                        <li><strong>Contract Risk:</strong> Repeated breaches can jeopardize contract renewals</li>
+                        <li><strong>Reputation:</strong> Word spreads in the retail community</li>
+                    </ul>
+
+                    <h3>Impact on Our Team</h3>
+                    <ul>
+                        <li><strong>Firefighting Mode:</strong> Constantly dealing with urgent escalations</li>
+                        <li><strong>Reduced Capacity:</strong> Time spent on damage control instead of proactive support</li>
+                        <li><strong>Team Morale:</strong> Stressful environment from constant crisis management</li>
+                    </ul>
+
+                    <h3>Impact on Business</h3>
+                    <ul>
+                        <li><strong>Client Churn:</strong> Clients may choose competitors</li>
+                        <li><strong>Financial:</strong> Potential penalties or compensation</li>
+                        <li><strong>Growth:</strong> Bad reputation makes it harder to win new clients</li>
+                    </ul>
+
+                    <div class="success-box" style="margin-top: 30px;">
+                        <h4>The Good News!</h4>
+                        <p>With proper prioritization and the framework we're building today, SLA breaches are preventable. You have the power to maintain excellent service levels!</p>
+                    </div>
+                </div>
+
+                <div id="slide-7" class="slide">
+                    <h2>Key Factors in Prioritization</h2>
+                    <p style="font-size: 1.1em; margin-bottom: 30px;">When assessing ticket priority, always consider these critical factors:</p>
+
+                    <div class="severity-box p1">
+                        <h4>1. Breadth of Impact 📊</h4>
+                        <ul>
+                            <li><strong>All users:</strong> Likely P1</li>
+                            <li><strong>Multiple users:</strong> Likely P2</li>
+                            <li><strong>Limited users:</strong> Likely P3</li>
+                            <li><strong>Individual user:</strong> Likely P4</li>
+                        </ul>
+                    </div>
+
+                    <div class="severity-box p2">
+                        <h4>2. Business Criticality 💼</h4>
+                        <ul>
+                            <li><strong>Complete loss of service:</strong> Higher priority</li>
+                            <li><strong>Partial degradation:</strong> Moderate priority</li>
+                            <li><strong>Minor inconvenience:</strong> Lower priority</li>
+                            <li><strong>Cosmetic/non-essential:</strong> Lowest priority</li>
+                        </ul>
+                    </div>
+
+                    <div class="severity-box p3">
+                        <h4>3. Workaround Availability 🔧</h4>
+                        <ul>
+                            <li><strong>No workaround:</strong> Increases priority</li>
+                            <li><strong>Difficult/impractical workaround:</strong> Moderate impact on priority</li>
+                            <li><strong>Easy workaround available:</strong> Decreases priority</li>
+                        </ul>
+                    </div>
+
+                    <div class="warning-box">
+                        <h4>⚠️ Common Pitfalls to Avoid</h4>
+                        <ul>
+                            <li><strong>Don't be swayed by emotion:</strong> Angry client ≠ automatic high priority</li>
+                            <li><strong>Don't prioritize by client size:</strong> VIP status doesn't change severity level</li>
+                            <li><strong>Don't assume urgency:</strong> "Urgent" in subject line doesn't mean P1</li>
+                            <li><strong>We CAN change priorities:</strong> If assessment is incorrect, we communicate and adjust</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="slide-controls">
+                    <button class="btn btn-secondary" onclick="previousSlide()">← Previous</button>
+                    <div class="slide-counter" id="slideCounter">Slide 1 of 7</div>
+                    <button class="btn btn-primary" onclick="nextSlide()">Next →</button>
+                </div>
+            </div>
+
+            <!-- Quiz Section -->
+            <div id="quiz" class="section">
+                <h2 style="color: #667eea; margin-bottom: 30px;">Comprehension Quiz</h2>
+                <p style="font-size: 1.1em; margin-bottom: 30px;">Test your understanding! Select your answer and get instant feedback.</p>
+
+                <div id="quizQuestions">
+                    <!-- Quiz questions will be loaded here -->
+                </div>
+
+                <div style="text-align: center; margin-top: 30px;">
+                    <button class="btn btn-primary" onclick="showSection('competition')">Continue to Team Competition →</button>
+                </div>
+            </div>
+
+            <!-- Competition Section -->
+            <div id="competition" class="section">
+                <h2 style="color: #667eea; margin-bottom: 20px;">Team Competition: Ticket Triage Challenge</h2>
+
+                <div id="teamSelection" class="team-selector">
+                    <h3>Select Your Team</h3>
+                    <div class="team-buttons">
+                        <button class="team-btn dragons" onclick="selectTeam('dragons')">
+                            🐉 Dragons
+                        </button>
+                        <button class="team-btn dinosaurs" onclick="selectTeam('dinosaurs')">
+                            🦕 Dinosaurs
+                        </button>
+                        <button class="team-btn dolphins" onclick="selectTeam('dolphins')">
+                            🐬 Dolphins
+                        </button>
+                    </div>
+                </div>
+
+                <div id="competitionArea" style="display: none;">
+                    <div class="info-box">
+                        <h3>Instructions - Herd Mentality Style!</h3>
+                        <p><strong>Your Mission:</strong> Classify each ticket scenario into the correct severity level (P1, P2, P3, or P4)</p>
+                        <p><strong>Herd Mentality Scoring:</strong> You get points for matching what the MAJORITY of teams choose!</p>
+                        <p><strong>Strategy:</strong> Discuss as a team and make your best assessment. Think like the herd!</p>
+                        <p><strong>When Done:</strong> Click "Submit Answers" to email your results to the facilitator</p>
+                    </div>
+
+                    <div class="success-box" style="margin-bottom: 30px;">
+                        <h3>✅ Progress Tracker</h3>
+                        <p id="progressTracker">Classified: <strong>0 of 18</strong> tickets</p>
+                    </div>
+
+                    <div id="ticketsList">
+                        <!-- Tickets will be loaded here -->
+                    </div>
+
+                    <div class="success-box" style="margin-top: 30px; text-align: center;">
+                        <button id="submitButton" class="btn btn-primary" onclick="submitTeamAnswers()" disabled style="opacity: 0.5; font-size: 1.1em; padding: 15px 30px;">
+                            📧 Submit Answers (Complete all 18 first)
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Comparison Section -->
+            <div id="comparison" class="section">
+                <h2 style="color: #667eea; margin-bottom: 20px;">Results & Discussion</h2>
+
+                <div class="info-box">
+                    <h3>📊 Facilitator-Led Discussion</h3>
+                    <p><strong>The facilitator will share results via spreadsheet showing:</strong></p>
+                    <ul style="margin-top: 10px; margin-left: 20px;">
+                        <li>All three teams' answers side-by-side</li>
+                        <li>Which answers got the majority (Herd Mentality scoring)</li>
+                        <li>Points awarded to each team</li>
+                        <li>Tickets where teams disagreed (great discussion points!)</li>
+                    </ul>
+                </div>
+
+                <div class="success-box" style="margin-top: 30px;">
+                    <h3>💬 Discussion Focus</h3>
+                    <p><strong>For tickets where teams disagreed:</strong></p>
+                    <ul style="margin-top: 10px; margin-left: 20px;">
+                        <li>Why did each team choose their answer?</li>
+                        <li>What information would have made it clearer?</li>
+                        <li>What's the "correct" answer for our organization?</li>
+                        <li>How do we handle these edge cases going forward?</li>
+                    </ul>
+                </div>
+
+                <div class="warning-box" style="margin-top: 30px;">
+                    <h3>🎯 Remember: The Goal</h3>
+                    <p>This isn't about winning - it's about building shared understanding. Disagreements are valuable learning opportunities to align on how we assess priorities!</p>
+                </div>
+            </div>
+
+            <!-- Breach Analysis Section -->
+            <div id="breach" class="section">
+                <h2 style="color: #667eea; margin-bottom: 20px;">Real-World Breach Analysis</h2>
+
+                <div class="info-box">
+                    <h3>Analyzing Real Breached Tickets</h3>
+                    <p>Review these actual breached tickets from our system. Discuss as a group using the framework questions below:</p>
+                </div>
+
+                <div class="warning-box" style="margin-bottom: 30px;">
+                    <h3>📋 Breached Tickets to Review</h3>
+                    <p style="margin-bottom: 15px;"><strong>First Reply Time Breaches (2 tickets):</strong></p>
+                    <ul style="margin-left: 20px; margin-bottom: 15px;">
+                        <li><a href="https://codeweavers.zendesk.com/agent/tickets/644369" target="_blank" style="color: #667eea;">Ticket #644369</a></li>
+                        <li><a href="https://codeweavers.zendesk.com/agent/tickets/644395" target="_blank" style="color: #667eea;">Ticket #644395</a></li>
+                    </ul>
+                    <p style="margin-bottom: 15px;"><strong>Pausable Update Time Breaches (4 tickets):</strong></p>
+                    <ul style="margin-left: 20px;">
+                        <li><a href="https://codeweavers.zendesk.com/agent/tickets/626251" target="_blank" style="color: #667eea;">Ticket #626251</a></li>
+                        <li><a href="https://codeweavers.zendesk.com/agent/tickets/626917" target="_blank" style="color: #667eea;">Ticket #626917</a></li>
+                        <li><a href="https://codeweavers.zendesk.com/agent/tickets/630516" target="_blank" style="color: #667eea;">Ticket #630516</a></li>
+                        <li><a href="https://codeweavers.zendesk.com/agent/tickets/630787" target="_blank" style="color: #667eea;">Ticket #630787</a></li>
+                    </ul>
+                </div>
+
+                <div class="info-box" style="margin-top: 30px; background: #f8f9fa;">
+                    <h3 style="color: #667eea; margin-bottom: 20px;">💬 Discussion Framework</h3>
+                    <p style="margin-bottom: 20px;">For each ticket, discuss these questions as a group:</p>
+
+                    <div style="margin-bottom: 15px; padding-left: 20px;">
+                        <h4 style="color: #495057; margin-bottom: 8px;">1. Was this prioritized correctly?</h4>
+                        <p style="color: #6c757d; margin-left: 15px;">Did the initial priority assignment match the actual impact and urgency?</p>
+                    </div>
+
+                    <div style="margin-bottom: 15px; padding-left: 20px;">
+                        <h4 style="color: #495057; margin-bottom: 8px;">2. If incorrect, what should the priority have been and why?</h4>
+                        <p style="color: #6c757d; margin-left: 15px;">Explain the correct priority level and reasoning</p>
+                    </div>
+
+                    <div style="margin-bottom: 15px; padding-left: 20px;">
+                        <h4 style="color: #495057; margin-bottom: 8px;">3. Why did the ticket breach SLA?</h4>
+                        <p style="color: #6c757d; margin-left: 15px;">Consider: Wrong priority? Lack of resources? Unclear ownership? Technical complexity? External dependencies?</p>
+                    </div>
+
+                    <div style="margin-bottom: 15px; padding-left: 20px;">
+                        <h4 style="color: #495057; margin-bottom: 8px;">4. Root Cause</h4>
+                        <p style="color: #6c757d; margin-left: 15px;">What was the fundamental reason this breach occurred?</p>
+                    </div>
+
+                    <div style="margin-bottom: 15px; padding-left: 20px;">
+                        <h4 style="color: #495057; margin-bottom: 8px;">5. Prevention Strategy</h4>
+                        <p style="color: #6c757d; margin-left: 15px;">How can we prevent similar breaches in the future? What should we do differently?</p>
+                    </div>
+
+                    <div style="padding-left: 20px;">
+                        <h4 style="color: #495057; margin-bottom: 8px;">6. Key Learnings</h4>
+                        <p style="color: #6c757d; margin-left: 15px;">What did we learn from this breach that the whole team should know?</p>
+                    </div>
+                </div>
+
+                <div class="success-box" style="margin-top: 30px;">
+                    <h3>Remember</h3>
+                    <p>Breaches are learning opportunities, not failures. Every analysis makes us better at preventing future incidents!</p>
+                </div>
+            </div>
+
+            <!-- Decision Tree Section -->
+            <div id="decision-tree" class="section">
+                <h2 style="color: #667eea; margin-bottom: 20px;">Collaborative Decision Tree Activity</h2>
+
+                <div class="info-box">
+                    <h3>Activity Overview (45 minutes)</h3>
+                    <p><strong>Goal:</strong> Build a shared decision framework for handling ambiguous ticket scenarios</p>
+                    <p><strong>Format:</strong> Team collaboration in Figma</p>
+                    <p><strong>Outcome:</strong> A master decision tree the whole team can reference</p>
+                </div>
+
+                <h3 style="margin: 30px 0 15px 0; color: #764ba2;">Instructions</h3>
+
+                <div style="background: #f8f9fa; padding: 30px; border-radius: 10px; margin-bottom: 30px;">
+                    <h4 style="margin-bottom: 15px;">Step 1: Team Collaboration (25 minutes)</h4>
+                    <ol style="line-height: 2; font-size: 1.1em;">
+                        <li>Click the button below to open the Figma board</li>
+                        <li>Find your team's section (Dragons, Dinosaurs, or Dolphins)</li>
+                        <li>Work together to build your decision tree flowchart</li>
+                        <li>Start with: "When a ticket comes in, what's the FIRST question I ask?"</li>
+                        <li>Add branches for different answers and next questions</li>
+                    </ol>
+
+                    <h4 style="margin: 25px 0 15px 0;">Step 2: Team Presentations (15 minutes)</h4>
+                    <ol style="line-height: 2; font-size: 1.1em;">
+                        <li>Each team presents their decision tree (5 min per team)</li>
+                        <li>Explain your logic and branch decisions</li>
+                        <li>Others ask questions and provide feedback</li>
+                    </ol>
+
+                    <h4 style="margin: 25px 0 15px 0;">Step 3: Build Master Tree (5 minutes)</h4>
+                    <ol style="line-height: 2; font-size: 1.1em;">
+                        <li>Facilitator combines best elements from all teams</li>
+                        <li>Group discusses and agrees on final structure</li>
+                        <li>Master tree becomes team reference guide</li>
+                    </ol>
+                </div>
+
+                <h3 style="margin: 30px 0 15px 0; color: #764ba2;">Key Questions to Consider</h3>
+                <div class="warning-box">
+                    <ul style="line-height: 2;">
+                        <li>How many users are affected? (1, few, many, all)</li>
+                        <li>Can they continue working? (Yes with ease / Yes with difficulty / No)</li>
+                        <li>Is core functionality impacted? (Yes / No)</li>
+                        <li>Is there a workaround? (Easy / Difficult / None)</li>
+                        <li>What's the business impact? (Critical / Significant / Minor / Minimal)</li>
+                    </ul>
+                </div>
+
+                <h3 style="margin: 30px 0 15px 0; color: #764ba2;">Edge Cases to Address</h3>
+                <div style="background: #f8f9fa; padding: 20px; border-radius: 10px; margin-bottom: 30px;">
+                    <ul style="line-height: 2;">
+                        <li>🤔 Retailer says "urgent" but impact appears limited</li>
+                        <li>🤔 Issue affects one very large client vs many small clients</li>
+                        <li>🤔 Workaround exists but is cumbersome for users</li>
+                        <li>🤔 Client is angry/escalating but technical impact is low</li>
+                        <li>🤔 Issue is intermittent - sometimes works, sometimes doesn't</li>
+                        <li>🤔 Problem is in third-party system we integrate with</li>
+                    </ul>
+                </div>
+
+                <div style="text-align: center; margin: 40px 0;">
+                    <a href="https://www.figma.com/board/qEGq3K2Z98uW8ndVe2Zx92/Decision-Tree-Activity?node-id=0-1&t=LoMXg4YxOfOgugIa-1" target="_blank" class="figma-link">
+                        🎨 Open Team Flowchart Board in Figma
+                    </a>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        // Navigation
+        function showSection(sectionId) {
+            document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+            document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+
+            document.getElementById(sectionId).classList.add('active');
+            event.target.classList.add('active');
+        }
+
+        // Slides Management
+        let currentSlide = 1;
+        const totalSlides = 7;
+
+        // When we reach the last slide, "Next" should go to Quiz section
+        function isLastSlide() {
+            return currentSlide === totalSlides;
+        }
+
+        function updateSlideCounter() {
+            document.getElementById('slideCounter').textContent = `Slide ${currentSlide} of ${totalSlides}`;
+        }
+
+        function nextSlide() {
+            if (currentSlide < totalSlides) {
+                document.getElementById(`slide-${currentSlide}`).classList.remove('active');
+                currentSlide++;
+                document.getElementById(`slide-${currentSlide}`).classList.add('active');
+                updateSlideCounter();
+            } else if (currentSlide === totalSlides) {
+                // On last slide, go to Quiz section
+                showSection('quiz');
+            }
+        }
+
+        function previousSlide() {
+            if (currentSlide > 1) {
+                document.getElementById(`slide-${currentSlide}`).classList.remove('active');
+                currentSlide--;
+                document.getElementById(`slide-${currentSlide}`).classList.add('active');
+                updateSlideCounter();
+            }
+        }
+
+        // Quiz Data
+        const quizQuestions = [
+            {
+                question: "A retailer reports that the calculation API is completely down for all users. What severity level is this?",
+                options: ["P4 - Low Priority", "P3 - Moderate", "P2 - High Priority", "P1 - Emergency"],
+                correct: 3,
+                explanation: "This is P1 because it's a complete loss of service affecting all users with significant business impact and no workaround."
+            },
+            {
+                question: "An individual user needs their email address updated in the system. What severity level?",
+                options: ["P4 - Low Priority", "P3 - Moderate", "P2 - High Priority", "P1 - Emergency"],
+                correct: 0,
+                explanation: "This is P4 because it affects a single user and is a minor administrative change with minimal business impact."
+            },
+            {
+                question: "Five retailers report that quotes are calculating incorrectly for a specific vehicle type. What severity level?",
+                options: ["P4 - Low Priority", "P3 - Moderate", "P2 - High Priority", "P1 - Emergency"],
+                correct: 2,
+                explanation: "This is P2 because it's a partial loss of service affecting multiple users with significant business impact (incorrect calculations could lead to financial losses)."
+            },
+            {
+                question: "A single retailer's specific vehicle is returning an incorrect quote, but all other vehicles work fine. What severity level?",
+                options: ["P4 - Low Priority", "P3 - Moderate", "P2 - High Priority", "P1 - Emergency"],
+                correct: 1,
+                explanation: "This is P3 because it affects a limited number of users (one retailer, one vehicle) and core services remain operational. A workaround may exist (manual calculation)."
+            },
+            {
+                question: "Which factor is MOST important when determining ticket priority?",
+                options: ["How angry the client is", "The size/importance of the client", "The breadth of impact and business criticality", "Who submitted the ticket"],
+                correct: 2,
+                explanation: "Breadth of impact and business criticality are the key factors. Client emotion or VIP status shouldn't change the technical severity assessment."
+            },
+            {
+                question: "A retailer marks their ticket as 'URGENT' in the subject line. Does this automatically make it high priority?",
+                options: ["Yes, we should trust the client's assessment", "No, we assess priority based on actual impact", "Yes, but only for VIP clients", "It depends on who submitted it"],
+                correct: 1,
+                explanation: "We assess priority based on actual technical impact, number of users affected, and business criticality - not on subjective urgency claims."
+            }
+        ];
+
+        // Load Quiz
+        function loadQuiz() {
+            const container = document.getElementById('quizQuestions');
+            container.innerHTML = '';
+
+            quizQuestions.forEach((q, index) => {
+                const questionDiv = document.createElement('div');
+                questionDiv.className = 'quiz-question';
+                questionDiv.innerHTML = `
+                    <h3>Question ${index + 1}</h3>
+                    <p style="font-size: 1.1em; margin-bottom: 20px;">${q.question}</p>
+                    <div class="quiz-options" id="options-${index}">
+                        ${q.options.map((opt, i) => `
+                            <div class="quiz-option" onclick="selectQuizOption(${index}, ${i})" data-index="${i}">
+                                ${opt}
+                            </div>
+                        `).join('')}
+                    </div>
+                    <div id="feedback-${index}" style="display: none;"></div>
+                `;
+                container.appendChild(questionDiv);
+            });
+        }
+
+        function selectQuizOption(questionIndex, optionIndex) {
+            const optionsContainer = document.getElementById(`options-${questionIndex}`);
+            const options = optionsContainer.querySelectorAll('.quiz-option');
+            const feedbackDiv = document.getElementById(`feedback-${questionIndex}`);
+
+            // Remove previous selections
+            options.forEach(opt => {
+                opt.classList.remove('selected', 'correct', 'incorrect');
+            });
+
+            // Mark selected option
+            options[optionIndex].classList.add('selected');
+
+            // Show feedback
+            const isCorrect = optionIndex === quizQuestions[questionIndex].correct;
+            options[optionIndex].classList.add(isCorrect ? 'correct' : 'incorrect');
+
+            feedbackDiv.style.display = 'block';
+            feedbackDiv.className = `feedback ${isCorrect ? 'correct' : 'incorrect'}`;
+            feedbackDiv.innerHTML = `
+                <strong>${isCorrect ? '✓ Correct!' : '✗ Incorrect'}</strong><br>
+                ${quizQuestions[questionIndex].explanation}
+            `;
+
+            // Disable all options after selection
+            options.forEach(opt => opt.style.pointerEvents = 'none');
+        }
+
+        // Team Competition Data
+        const tickets = [
+            {
+                id: 1,
+                title: "Complete API Outage",
+                description: "The calculation API is returning 500 errors for all retailers across all regions. No quotes can be generated. All users affected. No workaround available.",
+                correctAnswer: "P1",
+                reasoning: "Complete loss of service affecting all users with no workaround"
+            },
+            {
+                id: 2,
+                title: "Vehicle Reservation System Down",
+                description: "Vehicle reservation functionality has completely failed. All retailers unable to reserve vehicles for customers. 100% of reservation attempts failing across the platform.",
+                correctAnswer: "P1",
+                reasoning: "Complete loss of critical functionality affecting all users"
+            },
+            {
+                id: 3,
+                title: "Email Footer Update Request",
+                description: "Retailer requests to change footer text in confirmation emails from 'Call us at...' to 'Contact us at...' for brand consistency.",
+                correctAnswer: "P4",
+                reasoning: "Minimal business impact, cosmetic change, non-essential function"
+            },
+            {
+                id: 4,
+                title: "Password Reset Request",
+                description: "Individual user forgot their password and needs it reset to access their account.",
+                correctAnswer: "P4",
+                reasoning: "Single user affected, standard administrative task"
+            },
+            {
+                id: 5,
+                title: "Multiple Retailers - Incorrect Calculations",
+                description: "Seven retailers report that finance quotes for vehicles over £50k are calculating 15% higher than expected. Affects approximately 30% of their daily quotes. Customers are declining offers.",
+                correctAnswer: "P2",
+                reasoning: "Partial service loss affecting multiple users with significant business impact"
+            },
+            {
+                id: 6,
+                title: "CapHPI Data Import Failed",
+                description: "The overnight CapHPI data import has failed. 12 retailers using CapHPI as their data source are getting outdated vehicle values. Quotes may be inaccurate.",
+                correctAnswer: "P2",
+                reasoning: "Multiple users affected, impacts data accuracy and business operations"
+            },
+            {
+                id: 7,
+                title: "Single Vehicle Quote Error",
+                description: "One retailer reports that one specific vehicle (VIN: XYZ789) is returning an incorrect quote value. All their other vehicles (250+ in stock) are calculating correctly.",
+                correctAnswer: "P3",
+                reasoning: "Limited impact (one user, one vehicle), core services operational, workaround available"
+            },
+            {
+                id: 8,
+                title: "Analytics Export Issue",
+                description: "A retailer cannot export their monthly analytics report to Excel. They can still view all data on screen and take screenshots. Affects this one user only.",
+                correctAnswer: "P3",
+                reasoning: "Limited users affected, workaround available, minor degradation"
+            },
+            {
+                id: 9,
+                title: "User Location Change",
+                description: "User needs their location updated in the system from Manchester branch to London branch for reporting purposes.",
+                correctAnswer: "P4",
+                reasoning: "Single user, administrative change, minimal business impact"
+            },
+            {
+                id: 10,
+                title: "Intermittent Integration Errors",
+                description: "Three retailers report that their integration with the finance submission system occasionally fails (about 20% of attempts). Users can retry successfully. Manual workaround available but time-consuming.",
+                correctAnswer: "P3",
+                reasoning: "Limited users, partial degradation with workaround, not complete failure"
+            },
+            {
+                id: 11,
+                title: "VIP Client - Email Notifications",
+                description: "URGENT: Major client (30% of revenue) requests that quote notification emails be disabled for their account. They say it's urgent because they're receiving too many emails.",
+                correctAnswer: "P4",
+                reasoning: "Trick question! Despite VIP status and 'urgent' label, this is a configuration change with minimal business impact"
+            },
+            {
+                id: 12,
+                title: "Angry Retailer - Single User Access",
+                description: "ESCALATED BY CEO: Retailer is extremely angry and threatening to cancel contract. Issue: One of their 15 users cannot log in. Other 14 users working fine. User can use colleague's account as temporary workaround.",
+                correctAnswer: "P3",
+                reasoning: "Trick question! Despite escalation and emotion, actual impact is limited to one user with workaround available"
+            },
+            {
+                id: 13,
+                title: "Third-Party Lender Integration Down",
+                description: "Integration with Premium Finance Ltd has stopped working. This affects 18 retailers who use this lender. They cannot submit applications to this lender but can still use other lenders.",
+                correctAnswer: "P2",
+                reasoning: "Multiple users affected with significant impact, though alternative workflow exists"
+            },
+            {
+                id: 14,
+                title: "Bespoke Import - Data Refresh Needed",
+                description: "Retailer's bespoke vehicle data import needs to be manually refreshed. Their stock feed stopped updating overnight. Affects one retailer with 200 vehicles showing stale data.",
+                correctAnswer: "P3",
+                reasoning: "Single user affected, data degradation but not complete loss, manual process available"
+            },
+            {
+                id: 15,
+                title: "CMS Content Update",
+                description: "Retailer wants to update the welcome message on their finance application landing page to mention a new promotion.",
+                correctAnswer: "P4",
+                reasoning: "Minor content change, non-critical, low business impact"
+            },
+            {
+                id: 16,
+                title: "Calculation Issue - All Electric Vehicles",
+                description: "All retailers report that finance calculations for electric vehicles are failing with error messages. Traditional fuel vehicles work fine. Affects 100% of EV quotes (approximately 15% of total quote volume).",
+                correctAnswer: "P2",
+                reasoning: "All users affected but only for subset of vehicles, significant business impact for affected category"
+            },
+            {
+                id: 17,
+                title: "Organisation Configuration Change",
+                description: "Retailer needs their organization settings updated to change their default finance term from 36 months to 48 months for new quotes.",
+                correctAnswer: "P4",
+                reasoning: "Configuration change with low business impact, single organization"
+            },
+            {
+                id: 18,
+                title: "National Data Import - Incorrect Pricing",
+                description: "The national vehicle data import has pulled incorrect manufacturer pricing for one specific make/model. Affects all retailers, but only for this one vehicle model (Ford Focus). Approximately 40 retailers have this vehicle in stock.",
+                correctAnswer: "P2",
+                reasoning: "Multiple users affected with incorrect data that could impact pricing decisions"
+            }
+        ];
+
+        // Team Competition Logic
+        let selectedTeam = null;
+        let teamAnswers = {
+            dragons: {},
+            dinosaurs: {},
+            dolphins: {}
+        };
+
+        function selectTeam(team) {
+            selectedTeam = team;
+
+            // Update UI
+            document.querySelectorAll('.team-btn').forEach(btn => btn.classList.remove('selected'));
+            event.target.classList.add('selected');
+
+            // Show competition area
+            document.getElementById('competitionArea').style.display = 'block';
+
+            // Load tickets
+            loadTickets();
+
+            // Load existing answers if any
+            loadTeamAnswers();
+        }
+
+        function loadTickets() {
+            const container = document.getElementById('ticketsList');
+            container.innerHTML = '<h3 style="color: #764ba2; margin-bottom: 20px;">Classify These Tickets</h3>';
+
+            tickets.forEach(ticket => {
+                const ticketDiv = document.createElement('div');
+                ticketDiv.className = 'ticket-card';
+                ticketDiv.innerHTML = `
+                    <h4>${ticket.id}. ${ticket.title}</h4>
+                    <p>${ticket.description}</p>
+                    <div style="display: flex; gap: 10px; margin-top: 15px; flex-wrap: wrap;">
+                        <button class="btn btn-secondary" style="background: #dc3545; flex: 1; min-width: 100px;" onclick="submitAnswer(${ticket.id}, 'P1')">P1 - Emergency</button>
+                        <button class="btn btn-secondary" style="background: #fd7e14; flex: 1; min-width: 100px;" onclick="submitAnswer(${ticket.id}, 'P2')">P2 - High</button>
+                        <button class="btn btn-secondary" style="background: #ffc107; color: #333; flex: 1; min-width: 100px;" onclick="submitAnswer(${ticket.id}, 'P3')">P3 - Moderate</button>
+                        <button class="btn btn-secondary" style="background: #28a745; flex: 1; min-width: 100px;" onclick="submitAnswer(${ticket.id}, 'P4')">P4 - Low</button>
+                    </div>
+                    <div id="answer-${ticket.id}" style="margin-top: 10px; font-weight: 600;"></div>
+                `;
+                container.appendChild(ticketDiv);
+            });
+        }
+
+        function submitAnswer(ticketId, priority) {
+            if (!selectedTeam) return;
+
+            // Store answer
+            teamAnswers[selectedTeam][ticketId] = priority;
+            localStorage.setItem('teamAnswers', JSON.stringify(teamAnswers));
+
+            // Update UI - show selection only, no scoring
+            const answerDiv = document.getElementById(`answer-${ticketId}`);
+            answerDiv.innerHTML = `
+                <span style="color: #667eea;">
+                    ✓ Your team selected: <strong>${priority}</strong>
+                </span>
+            `;
+
+            // Update progress tracker
+            updateProgressTracker();
+        }
+
+        function updateProgressTracker() {
+            if (!selectedTeam) return;
+
+            const answeredCount = Object.keys(teamAnswers[selectedTeam] || {}).length;
+            const progressTracker = document.getElementById('progressTracker');
+            const submitButton = document.getElementById('submitButton');
+
+            progressTracker.innerHTML = `Classified: <strong>${answeredCount} of 18</strong> tickets`;
+
+            // Enable submit button when all 18 are done
+            if (answeredCount === 18) {
+                submitButton.disabled = false;
+                submitButton.style.opacity = '1';
+                submitButton.innerHTML = '📧 Submit Answers - All Complete!';
+            }
+        }
+
+        function submitTeamAnswers() {
+            if (!selectedTeam || Object.keys(teamAnswers[selectedTeam]).length !== 18) {
+                alert('Please complete all 18 tickets before submitting!');
+                return;
+            }
+
+            // Generate email body - just answers for easy Excel copy/paste
+            let emailBody = `Workshop Results - ${selectedTeam.charAt(0).toUpperCase() + selectedTeam.slice(1)} Team\n\n`;
+            emailBody += 'Copy the answers below and paste directly into Excel:\n\n';
+
+            // Just answers, one per line (no ticket numbers)
+            tickets.forEach(ticket => {
+                const answer = teamAnswers[selectedTeam][ticket.id] || 'NOT ANSWERED';
+                emailBody += `${answer}\n`;
+            });
+
+            // Create mailto link
+            const subject = `Workshop Results - ${selectedTeam.charAt(0).toUpperCase() + selectedTeam.slice(1)} Team`;
+            const mailtoLink = `mailto:tom.cooke@coxautoinc.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(emailBody)}`;
+
+            // Open email client
+            window.location.href = mailtoLink;
+
+            // Show confirmation
+            alert('Email opened! Please review and click Send to submit your team\'s results to the facilitator.');
+        }
+
+        function loadTeamAnswers() {
+            const saved = localStorage.getItem('teamAnswers');
+            if (saved) {
+                teamAnswers = JSON.parse(saved);
+            }
+
+            // Display saved answers for current team
+            if (selectedTeam && teamAnswers[selectedTeam]) {
+                Object.keys(teamAnswers[selectedTeam]).forEach(ticketId => {
+                    const priority = teamAnswers[selectedTeam][ticketId];
+                    const answerDiv = document.getElementById(`answer-${ticketId}`);
+                    if (answerDiv) {
+                        answerDiv.innerHTML = `
+                            <span style="color: #667eea;">
+                                ✓ Your team selected: <strong>${priority}</strong>
+                            </span>
+                        `;
+                    }
+                });
+            }
+
+            updateProgressTracker();
+        }
+
+        // REMOVED: Old scoring functions no longer needed with email submission approach
+        // function calculateTeamScore(team) { ... }
+        // function updateLeaderboard() { ... }
+        // function broadcastUpdate() { ... }
+        // function loadComparisonResults() { ... }
+        // Scoring now handled in Excel spreadsheet by facilitator
+
+        // Practice Scenarios section removed
+
+        // Team Reveal System
+        const teamAssignments = {
+            'Jason': 'dragons',
+            'Richard': 'dragons',
+            'Lee': 'dragons',
+            'Leigh': 'dinosaurs',
+            'Jack': 'dinosaurs',
+            'Wesley': 'dinosaurs',
+            'Alex': 'dolphins',
+            'Danica': 'dolphins',
+            'Doug': 'dolphins'
+        };
+
+        const teamMembers = {
+            'dragons': ['Jason', 'Richard', 'Lee'],
+            'dinosaurs': ['Leigh', 'Jack', 'Wesley'],
+            'dolphins': ['Alex', 'Danica', 'Doug']
+        };
+
+        let userTeam = null;
+
+        function assignRandomTeam() {
+            if (!userTeam) {
+                const teams = ['dragons', 'dinosaurs', 'dolphins'];
+                userTeam = teams[Math.floor(Math.random() * teams.length)];
+                localStorage.setItem('userTeam', userTeam);
+            }
+            return userTeam;
+        }
+
+        function revealTeam(clickedTeam) {
+            if (!userTeam) {
+                userTeam = localStorage.getItem('userTeam') || assignRandomTeam();
+            }
+
+            const resultDiv = document.getElementById('teamRevealResult');
+            const buttonsDiv = document.getElementById('teamRevealButtons');
+            const continueBtn = document.getElementById('continueAfterReveal');
+
+            if (clickedTeam === userTeam) {
+                // SUCCESS! Found their team
+                const teamNames = {
+                    'dragons': 'DRAGONS',
+                    'dinosaurs': 'DINOSAURS',
+                    'dolphins': 'DOLPHINS'
+                };
+
+                const teamEmojis = {
+                    'dragons': '🐉',
+                    'dinosaurs': '🦕',
+                    'dolphins': '🐬'
+                };
+
+                const teamColors = {
+                    'dragons': 'linear-gradient(135deg, #d32f2f 0%, #f44336 100%)',
+                    'dinosaurs': 'linear-gradient(135deg, #388e3c 0%, #4caf50 100%)',
+                    'dolphins': 'linear-gradient(135deg, #1976d2 0%, #2196f3 100%)'
+                };
+
+                // Create confetti
+                createConfetti();
+
+                // Flash screen with team color
+                document.body.style.transition = 'background 0.5s';
+                document.body.style.background = teamColors[userTeam];
+                setTimeout(() => {
+                    document.body.style.background = '#f8f9fa';
+                }, 1000);
+
+                // Hide buttons
+                buttonsDiv.style.display = 'none';
+
+                // Show result
+                resultDiv.style.display = 'block';
+                resultDiv.style.background = teamColors[userTeam];
+                resultDiv.style.color = 'white';
+                resultDiv.innerHTML = `
+                    <div style="font-size: 5em; margin-bottom: 20px;">${teamEmojis[userTeam]}</div>
+                    <h2 style="font-size: 3em; margin-bottom: 30px; color: white;">YOU'RE ON TEAM ${teamNames[userTeam]}!</h2>
+                    <div style="background: rgba(255,255,255,0.2); padding: 30px; border-radius: 15px; margin-top: 30px;">
+                        <h3 style="font-size: 1.8em; margin-bottom: 20px; color: white;">Your Teammates:</h3>
+                        <p style="font-size: 1.5em; line-height: 1.8; color: white;">${teamMembers[userTeam].join(' • ')}</p>
+                    </div>
+                `;
+
+                // Enable continue button
+                continueBtn.style.opacity = '1';
+                continueBtn.style.pointerEvents = 'auto';
+
+            } else {
+                // Wrong team - shake animation
+                const buttons = document.querySelectorAll('.team-reveal-btn');
+                const clickedButton = event.target;
+
+                clickedButton.classList.add('shake-animation');
+                setTimeout(() => {
+                    clickedButton.classList.remove('shake-animation');
+                }, 500);
+
+                // Show temporary message
+                if (!document.getElementById('wrongTeamMsg')) {
+                    const msg = document.createElement('div');
+                    msg.id = 'wrongTeamMsg';
+                    msg.style.cssText = 'text-align: center; margin-top: 20px; padding: 20px; background: #f8d7da; color: #721c24; border-radius: 10px; font-size: 1.2em;';
+                    msg.innerHTML = '❌ Not your team - try another!';
+                    buttonsDiv.appendChild(msg);
+
+                    setTimeout(() => {
+                        msg.remove();
+                    }, 2000);
+                }
+            }
+        }
+
+        function createConfetti() {
+            const colors = ['#f44336', '#e91e63', '#9c27b0', '#673ab7', '#3f51b5', '#2196f3', '#03a9f4', '#00bcd4', '#009688', '#4caf50', '#8bc34a', '#cddc39', '#ffeb3b', '#ffc107', '#ff9800', '#ff5722'];
+
+            for (let i = 0; i < 50; i++) {
+                setTimeout(() => {
+                    const confetti = document.createElement('div');
+                    confetti.className = 'confetti-piece';
+                    confetti.style.left = Math.random() * 100 + '%';
+                    confetti.style.background = colors[Math.floor(Math.random() * colors.length)];
+                    confetti.style.animationDelay = Math.random() * 0.3 + 's';
+                    confetti.style.animationDuration = (Math.random() * 2 + 2) + 's';
+                    document.body.appendChild(confetti);
+
+                    setTimeout(() => confetti.remove(), 5000);
+                }, i * 30);
+            }
+        }
+
+        // Initialize
+        window.addEventListener('DOMContentLoaded', () => {
+            loadQuiz();
+            loadTeamAnswers();
+        });
+    </script>
+</body>
+</html>
